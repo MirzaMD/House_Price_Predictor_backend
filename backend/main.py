@@ -34,25 +34,29 @@ model.eval()
 
 @app.post("/predict_price")
 def predicting(raw_features: dict):
-    df = pd.DataFrame([raw_features])
+    try:
+        df = pd.DataFrame([raw_features])
 
-    num_cols = num_imp.feature_names_in_
-    cat_cols = cat_imp.feature_names_in_
+        num_cols = num_imp.feature_names_in_
+        cat_cols = cat_imp.feature_names_in_
 
-    df[num_cols] = num_imp.transform(df[num_cols])
-    df[cat_cols] = cat_imp.transform(df[cat_cols])
+        df[num_cols] = num_imp.transform(df[num_cols])
+        df[cat_cols] = cat_imp.transform(df[cat_cols])
 
-    X = ct.transform(df)
+        X = ct.transform(df)
+        if hasattr(X, "toarray"):
+            X = X.toarray()
 
-    if hasattr(X, "toarray"):
-        X = X.toarray()
+        X = scaler.transform(X)
 
-    X = scaler.transform(X)
+        X_tensor = torch.tensor(X, dtype=torch.float32)
 
-    X_tensor = torch.tensor(X, dtype=torch.float32).to(device)
+        with torch.inference_mode():
+            preds = model(X_tensor).numpy()
 
-    with torch.inference_mode():
-        preds = model(X_tensor).cpu().numpy()
+        return {"predicted_price": float(preds[0])}
 
-    return {"predicted_price": float(preds[0])}
+    except Exception as e:
+        print("PREDICTION ERROR:", repr(e))
+        raise
 
