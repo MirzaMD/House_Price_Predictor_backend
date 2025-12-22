@@ -20,15 +20,15 @@ def favicon():
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-num_imp = joblib.load("src/models/price_num_imp.joblib")
-cat_imp = joblib.load("src/models/price_cat_imp.joblib")
-scaler = joblib.load("src/models/price_scaler.joblib")
-ct = joblib.load("src/models/price_ct.joblib")
+num_imp = joblib.load("backend/models/price_num_imp.joblib")
+cat_imp = joblib.load("backend/models/price_cat_imp.joblib")
+scaler = joblib.load("backend/models/price_scaler.joblib")
+ct = joblib.load("backend/models/price_ct.joblib")
 
 in_vals: int = scaler.mean_.shape[0]
 
 model: HousePriceModel = HousePriceModel(in_vals= in_vals)
-model.load_state_dict(torch.load("src/model.pth", map_location=device))
+model.load_state_dict(torch.load("backend/model.pth", map_location=device))
 model.to(device)
 model.eval()
 
