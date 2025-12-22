@@ -16,7 +16,7 @@ app.add_middleware(
 )
 @app.get("/favicon.ico")
 def favicon():
-    return FileResponse("src/favicon.ico")
+    return FileResponse("backend/favicon.ico")
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
