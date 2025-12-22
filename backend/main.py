@@ -1,6 +1,6 @@
 import torch 
 import pandas as pd
-from src.model import HousePriceModel
+from backend.model import HousePriceModel
 import joblib
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
