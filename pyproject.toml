@@ -11,7 +11,7 @@ requires-python = ">=3.11,<3.13"
 dependencies = [
     "fastapi>=0.124.4,<0.125.0",
     "uvicorn>=0.30.0",
-    "numpy",
+    "numpy<2.0",
     "pandas",
     "scikit-learn==1.7.2",
     "joblib",
