@@ -11,12 +11,11 @@ requires-python = ">=3.11,<3.13"
 dependencies = [
     "fastapi>=0.124.4,<0.125.0",
     "uvicorn>=0.30.0",
-    "numpy<2.0",
+    "numpy (==2.3.3)",
     "pandas",
     "scikit-learn==1.7.2",
     "joblib",
-    "python-multipart",
-    "torch==2.2.2"
+    "python-multipart"
 ]
 
 # << ADD THIS SECTION >>
